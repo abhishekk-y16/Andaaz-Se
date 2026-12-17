@@ -8,14 +8,16 @@
 2. **Transcribe** using Amazon Transcribe (automatically converts speech to text in the chosen language)
 3. **Review** the transcript in an editable box and correct any transcription errors
 4. **Extract** the recipe using Claude on Amazon Bedrock (AI understands cooking context and handles vague measurements)
-5. **Display** the structured recipe with ingredients, steps, and a list of words to verify
+5. **Display** the structured recipe with ingredients, steps, and dish photo from SerpAPI
 
 ## Features
 
-- Multi-language support for Indian languages
+- Multi-language support for 9 Indian languages
 - Editable transcript review before recipe extraction
 - Automatic measurement conversion (e.g., "एक चम्मच" → 15g)
 - Low-confidence word highlighting during review
+- Dish photo search using SerpAPI
+- Modern Tailwind CSS design with animated language loop
 - Mobile-friendly interface with Noto Sans Bengali fonts
 - Copy recipe as plain text
 - Simple, single-session workflow (no database required)
@@ -28,14 +30,15 @@
   - Transcribe service access
   - Bedrock service access with Claude model enabled
   - IAM user or role with appropriate permissions
+- SerpAPI account for dish photo search
 
 ## Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd andaaz-se
+git clone https://github.com/abhishekk-y16/Andaaz-Se.git
+cd Andaaz-Se
 ```
 
 ### 2. Create a Virtual Environment
@@ -74,16 +77,20 @@ Edit `.env`:
 AWS_REGION=ap-south-1
 S3_BUCKET=andaaz-se-audio-yourname
 BEDROCK_MODEL_ID=google.gemma-3-27b-it
-MAX_UPLOAD_MB=10
+MAX_UPLOAD_MB=50
+SERPAPI_KEY=your_serpapi_api_key
+FLASK_SECRET_KEY=your_secret_key
 ```
 
 **Required variables:**
-- `S3_BUCKET`: Name of your S3 bucket for audio uploads and transcripts
-- `BEDROCK_MODEL_ID`: Claude model ID on Bedrock (e.g., `anthropic.claude-3-5-sonnet-20241022`)
+- `S3_BUCKET`: Name of your S3 bucket for audio uploads
+- `BEDROCK_MODEL_ID`: Claude model ID on Bedrock
+- `SERPAPI_KEY`: Your SerpAPI key for image search
 
 **Optional variables:**
 - `AWS_REGION`: Defaults to `ap-south-1` (Asia Pacific - Mumbai)
-- `MAX_UPLOAD_MB`: Defaults to `10`
+- `MAX_UPLOAD_MB`: Defaults to `50`
+- `FLASK_SECRET_KEY`: Defaults to dev key (change for production)
 
 ### 6. Create S3 Bucket
 
@@ -104,48 +111,21 @@ python app.py
 
 The app will start at `http://localhost:5000`
 
-**Commands to test each step:**
-
-### Step 1: Test Upload Page
-```bash
-curl http://localhost:5000/
-```
-
-### Step 2: Test Transcription (requires audio file)
-```bash
-curl -X POST http://localhost:5000/upload \
-  -F "file=@your-audio.mp3" \
-  -F "language=bn-IN"
-```
-
-### Step 3: Test Review Page
-(Automatically rendered after transcription completes)
-
-### Step 4: Test Recipe Generation
-```bash
-curl -X POST http://localhost:5000/recipe \
-  -d "job_name=andaaz-test&transcript=এক কাপ গাজর নিন&language_code=bn-IN"
-```
-
 ## Running Tests
 
 ```bash
-pytest tests/
+pytest tests/ -v
 ```
 
 Expected output:
 ```
-tests/test_measurements.py .......... [ 50%]
-tests/test_bedrock_service.py ....... [ 83%]
-tests/test_transcribe_service.py .... [100%]
-
-======================== 25 passed in 0.50s ========================
+27 passed in 0.98s
 ```
 
 ## Project Structure
 
 ```
-andaaz-se/
+Andaaz-Se/
 ├── app.py                      # Flask application and routes
 ├── config.py                   # Configuration and language settings
 ├── measurements.py             # Measurement conversion table
@@ -153,14 +133,15 @@ andaaz-se/
 ├── services/
 │   ├── __init__.py
 │   ├── transcribe_service.py   # AWS Transcribe integration
-│   └── bedrock_service.py      # AWS Bedrock/Claude integration
+│   ├── bedrock_service.py      # AWS Bedrock/Claude integration
+│   └── image_search_service.py # SerpAPI image search integration
 ├── templates/
-│   ├── index.html              # Upload form
+│   ├── index.html              # Upload form with language selector
 │   ├── review.html             # Transcript review
-│   ├── recipe.html             # Recipe display
+│   ├── recipe.html             # Recipe display with dish photo
 │   └── error.html              # Error page
 ├── static/
-│   └── style.css               # Styling
+│   └── style.css               # Tailwind CSS styles
 ├── tests/
 │   ├── __init__.py
 │   ├── test_measurements.py
@@ -179,23 +160,38 @@ andaaz-se/
 - **Bedrock**: Claude API for recipe extraction
 - **IAM**: Permission management
 
+## External APIs
+
+- **SerpAPI**: Search for dish photos
+
 ## Configuration Files
 
 ### config.py
 Defines AWS settings, language codes, and file upload rules.
 
 ### measurements.py
-Contains the measurement conversion table with entries for Bengali, Hindi, and Tamil measurements.
+Contains the measurement conversion table with entries for Bengali, Hindi, Tamil, and other Indian languages.
 
 ### prompts.py
 Template for the Bedrock prompt that extracts recipes from transcripts.
 
+## Supported Languages
+
+- Bengali (bn-IN)
+- Hindi (hi-IN)
+- Tamil (ta-IN)
+- Telugu (te-IN)
+- Kannada (kn-IN)
+- Marathi (mr-IN)
+- Gujarati (gu-IN)
+- Malayalam (ml-IN)
+- Indian English (en-IN)
+
 ## Limitations
 
-- Audio files are limited to 10 MB (configurable)
-- Maximum 5 minutes of audio per Transcribe job (default)
+- Audio files are limited to 50 MB (configurable)
+- SerpAPI requires internet connection for photo search
 - Measurement table covers common Indian cooking terms only
-- No multi-language mixing in a single upload
 - Results depend on transcription and AI accuracy
 
 ## Troubleshooting
@@ -205,7 +201,7 @@ Template for the Bedrock prompt that extracts recipes from transcripts.
 - Verify bucket is in the same region as `AWS_REGION`
 
 ### "Transcribe job failed"
-- Ensure audio is under 3 minutes for best results
+- Ensure audio is under 10 MB
 - Check audio quality and language code matches the audio
 - Review Transcribe job logs in AWS Console
 
@@ -213,23 +209,18 @@ Template for the Bedrock prompt that extracts recipes from transcripts.
 - Verify `BEDROCK_MODEL_ID` is correct and model access is enabled
 - Check IAM permissions for Bedrock
 
-### "Invalid JSON from Bedrock"
-- Error page will show raw response; check the transcript is clear
-- Review the low-confidence words during transcript review
+### "SerpAPI returns 401"
+- Verify `SERPAPI_KEY` is correct and has not expired
+- Check that the API key has image search permissions
 
 ## License
 
-MIT (or your chosen license)
+MIT
 
 ## Contributing
 
-For the hackathon, focus on core features. After submission, contributions are welcome.
+This is a hackathon project. Contributions are welcome after submission.
 
-## Next Steps (Post-Hackathon)
+## Author
 
-- Add audio playback with transcript timestamps
-- Save recipe collection to database
-- Add recipe search and filtering
-- Text-to-speech for recipe instructions (where language is supported)
-- Export recipes as PDF or in other formats
-- Collaborative recipe editing
+Built for the Hackathon by Abhishek
