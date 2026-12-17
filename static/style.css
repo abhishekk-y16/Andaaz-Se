@@ -1,0 +1,492 @@
+/* Andaaz Se - Indian Cooking Recipe App Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+    background-color: #FBF6EE;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+}
+
+.progress-bar {
+    background-color: #7A1E2B;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+}
+
+.progress-step {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    color: #FBF6EE;
+    font-size: 0.9rem;
+    font-weight: 600;
+    position: relative;
+    background-color: #7A1E2B;
+    border-right: 1px solid #FBF6EE;
+}
+
+.progress-step:last-child {
+    border-right: none;
+}
+
+.progress-step.active {
+    background-color: #E8A33D;
+    color: #7A1E2B;
+}
+
+.progress-step.completed {
+    background-color: rgba(232, 163, 61, 0.5);
+    color: #FBF6EE;
+}
+
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px 0;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #7A1E2B;
+    margin-bottom: 8px;
+    font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+}
+
+header p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+main {
+    background: white;
+    border-radius: 8px;
+    padding: 30px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+/* Alerts */
+.alert {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 4px;
+    border-left: 4px solid;
+}
+
+.alert-error {
+    background-color: #fce4ec;
+    color: #7A1E2B;
+    border-left-color: #7A1E2B;
+}
+
+.alert-info {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    border-left-color: #1976d2;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #7A1E2B;
+    font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E8A33D;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+    color: #333;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="file"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #7A1E2B;
+    box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+input[type="file"] {
+    padding: 8px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    min-height: 44px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: #E8A33D;
+    color: #7A1E2B;
+    border: 2px solid #E8A33D;
+}
+
+.btn-primary:hover {
+    background-color: #d8922d;
+    border-color: #d8922d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(232, 163, 61, 0.3);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #7A1E2B;
+    border: 2px solid #7A1E2B;
+}
+
+.btn-secondary:hover {
+    background-color: #7A1E2B;
+    color: #FBF6EE;
+    transform: translateY(-2px);
+}
+
+.form-actions,
+.recipe-actions,
+.error-actions {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-actions .btn,
+.recipe-actions .btn,
+.error-actions .btn {
+    width: 100%;
+}
+
+/* Upload form */
+.upload-form {
+    margin-bottom: 30px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.button-group .btn {
+    width: 100%;
+}
+
+/* Info section */
+.info {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #E8A33D;
+}
+
+.info h2 {
+    color: #7A1E2B;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.info ol {
+    margin-left: 20px;
+    color: #555;
+}
+
+.info li {
+    margin-bottom: 10px;
+}
+
+/* Review form */
+.review-form {
+    margin-bottom: 30px;
+}
+
+.low-confidence-section {
+    background-color: #FFF8E1;
+    border: 2px solid #E8A33D;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.low-confidence-section h3 {
+    color: #7A1E2B;
+    margin-bottom: 10px;
+}
+
+.low-confidence-list {
+    list-style: none;
+    margin-left: 0;
+}
+
+.low-confidence-list li {
+    padding: 5px 0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.low-confidence-list li strong {
+    color: #7A1E2B;
+}
+
+.note {
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* Recipe page */
+.recipe-page {
+    max-width: 640px;
+}
+
+.dish-name {
+    color: #7A1E2B;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center;
+    font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+section h3 {
+    color: #7A1E2B;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #E8A33D;
+    padding-bottom: 8px;
+}
+
+/* Ingredients table */
+.ingredients-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.ingredients-table thead {
+    background-color: #E8A33D;
+}
+
+.ingredients-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #7A1E2B;
+}
+
+.ingredients-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #E8A33D;
+}
+
+.ingredients-table tbody tr:nth-child(even) {
+    background-color: #FBF6EE;
+}
+
+.ingredients-table tbody tr:hover {
+    background-color: #FFF8E1;
+}
+
+/* Steps list */
+.steps-list {
+    margin-left: 20px;
+    color: #555;
+}
+
+.steps-list li {
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+.steps-list li::marker {
+    color: #E8A33D;
+    font-weight: 600;
+}
+
+/* Check list */
+.check-section {
+    background-color: #F5F5F5;
+    border: 2px solid #E8A33D;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+.check-section h3 {
+    color: #7A1E2B;
+}
+
+.check-list {
+    list-style: none;
+    margin-left: 0;
+}
+
+.check-list li {
+    padding: 8px 0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.check-list li:before {
+    content: "✓ ";
+    color: #E8A33D;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* Error page */
+.error-page {
+    text-align: center;
+}
+
+.error-box {
+    background-color: #fce4ec;
+    border: 2px solid #7A1E2B;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.error-box h2 {
+    color: #7A1E2B;
+    margin-bottom: 15px;
+}
+
+.error-details {
+    background-color: #fff;
+    border: 1px solid #E8A33D;
+    border-radius: 4px;
+    padding: 15px;
+    text-align: left;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    color: #555;
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+
+    .progress-step {
+        font-size: 0.75rem;
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        min-height: 44px;
+    }
+
+    .ingredients-table {
+        font-size: 0.8rem;
+    }
+
+    .ingredients-table th,
+    .ingredients-table td {
+        padding: 8px;
+    }
+
+    section h3 {
+        font-size: 1rem;
+    }
+
+    .dish-name {
+        font-size: 1.3rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .progress-bar,
+    .form-actions,
+    .recipe-actions,
+    .button-group {
+        display: none;
+    }
+
+    body {
+        background-color: white;
+    }
+
+    main {
+        box-shadow: none;
+        padding: 0;
+    }
+}
+

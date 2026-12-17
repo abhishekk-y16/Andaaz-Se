@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andaaz Se — Your Recipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; vertical-align: middle; }
+    * { font-family: 'Noto Sans Bengali', sans-serif; }
+  </style>
+</head>
+<body class="bg-yellow-50 text-gray-900 antialiased">
+  <div class="min-h-screen w-full flex flex-col py-8 px-6">
+    <div class="w-full flex flex-col gap-8">
+      <!-- Header -->
+      <header class="w-full flex items-center justify-between pb-4 border-b border-gray-200">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-orange-100 text-gray-900">
+            <span class="material-symbols-outlined text-2xl">soup_kitchen</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-bold text-2xl text-gray-900">Andaaz Se</span>
+            <span class="text-sm text-gray-600">আপনার রেসিপি</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Progress Bar -->
+      <nav aria-label="Recipe creation progress">
+        <ol class="grid grid-cols-4 gap-4">
+          <li class="flex items-center gap-2 bg-green-200 text-green-900 px-4 py-2 rounded-full">
+            <span class="material-symbols-outlined text-lg">check_circle</span>
+            <span class="font-semibold text-sm">Upload</span>
+          </li>
+          <li class="flex items-center gap-2 bg-green-200 text-green-900 px-4 py-2 rounded-full">
+            <span class="material-symbols-outlined text-lg">check_circle</span>
+            <span class="font-semibold text-sm">Transcribe</span>
+          </li>
+          <li class="flex items-center gap-2 bg-green-200 text-green-900 px-4 py-2 rounded-full">
+            <span class="material-symbols-outlined text-lg">check_circle</span>
+            <span class="font-semibold text-sm">Review</span>
+          </li>
+          <li class="flex items-center gap-2 bg-gray-800 text-white px-4 py-2 rounded-full shadow" aria-current="step">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-gray-800 font-bold text-sm">4</span>
+            <span class="font-semibold text-sm">Recipe</span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Main Content -->
+      <main id="recipe-content" class="w-full max-w-4xl mx-auto">
+        <!-- Dish Photo -->
+        {% if dish_photo_url %}
+          <div class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-gray-100 h-80 bg-gradient-to-br from-yellow-100 to-orange-100">
+            <img src="{{ dish_photo_url }}" alt="{{ recipe.dish }}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+          </div>
+        {% else %}
+          <div class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-gray-100 h-80 bg-gradient-to-br from-yellow-100 to-orange-100 flex items-center justify-center">
+            <div class="text-center text-gray-400">
+              <span class="material-symbols-outlined text-6xl block mb-2">image</span>
+              <p class="text-sm">Photo not available</p>
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Dish Name -->
+        <h1 class="text-4xl font-bold text-gray-900 mb-8 text-center">🍽️ {{ recipe.dish }}</h1>
+
+        <!-- Ingredients -->
+        <section class="mb-8 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 pb-4 border-b-2 border-orange-300">📝 Ingredients</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-orange-100">
+                <tr>
+                  <th class="text-left px-4 py-2 font-semibold">Item</th>
+                  <th class="text-left px-4 py-2 font-semibold">Qty</th>
+                  <th class="text-left px-4 py-2 font-semibold">Unit</th>
+                  <th class="text-left px-4 py-2 font-semibold">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for ingredient in recipe.ingredients %}
+                  <tr class="border-b border-gray-200 hover:bg-gray-50">
+                    <td class="px-4 py-3">{{ ingredient.item }}</td>
+                    <td class="px-4 py-3">{{ ingredient.quantity }}</td>
+                    <td class="px-4 py-3">{{ ingredient.unit }}</td>
+                    <td class="px-4 py-3 text-gray-600">{{ ingredient.note or '—' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Steps -->
+        <section class="mb-8 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 pb-4 border-b-2 border-orange-300">👩‍🍳 Steps</h2>
+          <ol class="space-y-4">
+            {% for step in recipe.steps %}
+              <li class="flex gap-4">
+                <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-orange-200 text-gray-900 font-bold text-sm">{{ loop.index }}</span>
+                <span class="pt-1 text-gray-700">{{ step }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+        </section>
+
+        <!-- Words to Check -->
+        {% if recipe.check %}
+          <section class="mb-8 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 pb-4 border-b-2 border-orange-300">🔍 Words to Verify</h2>
+            <ul class="space-y-2">
+              {% for item in recipe.check %}
+                <li class="flex items-center gap-3 text-gray-700">
+                  <span class="text-orange-500 font-bold">✓</span>
+                  {{ item }}
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+
+        <!-- Note -->
+        <p class="text-center text-sm text-gray-600 mb-8 italic">💡 All amounts are estimates based on transcription.</p>
+
+        <!-- Actions -->
+        <div class="flex gap-4 justify-center pt-8 pb-16">
+          <button onclick="copyRecipe()" class="px-8 py-3 rounded-full bg-gray-800 text-white font-semibold hover:bg-gray-900 transition">
+            📋 Copy Recipe as Text
+          </button>
+          <a href="{{ url_for('index') }}" class="px-8 py-3 rounded-full bg-gray-200 text-gray-900 font-semibold hover:bg-gray-300 transition">
+            ↻ Start Over
+          </a>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full pt-8 border-t border-gray-200 flex items-center justify-between text-xs text-gray-600">
+      <span>All amounts are estimates</span>
+      <span>Built on AWS</span>
+    </footer>
+  </div>
+
+  <script>
+    function copyRecipe() {
+      const content = document.getElementById('recipe-content').innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(content).then(() => {
+          alert('Recipe copied to clipboard! 📋');
+        }).catch(() => alert('Failed to copy'));
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = content;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert('Recipe copied to clipboard! 📋');
+      }
+    }
+  </script>
+</body>
+</html>

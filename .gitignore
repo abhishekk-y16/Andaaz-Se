@@ -1,0 +1,13 @@
+.env
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+uploads/
+*.m4a
+*.mp3
+*.wav
+.DS_Store
+*.egg-info/
+dist/
+build/
